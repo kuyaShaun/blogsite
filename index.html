@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OJT Journey | NEMSU IT Department</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #0f172a;
+      --primary-light: #1e293b;
+      --accent: #0ea5e9;
+      --accent-dark: #0284c7;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--surface-alt);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+      padding: 100px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: radial-gradient(circle at 25% 25%, rgba(14, 165, 233, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 75% 75%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+    }
+
+    header > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      letter-spacing: -0.025em;
+    }
+
+    header p {
+      font-size: 1.25rem;
+      opacity: 0.85;
+      max-width: 650px;
+      margin: 0 auto;
+      font-weight: 400;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 0.875rem;
+      margin-bottom: 24px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    nav {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .nav-container {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand {
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.18s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.18s ease;
+    }
+
+    nav a:hover::after { width: 100%; }
+    nav a:hover { color: var(--accent); }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+
+    .mobile-menu-button {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.08);
+      color: white;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    main {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      letter-spacing: -0.025em;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .blog-card {
+      background: var(--surface);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid var(--border);
+    }
+
+    .blog-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .blog-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .blog-card .img-wrapper {
+      overflow: hidden;
+    }
+
+    .blog-content {
+      padding: 24px;
+    }
+
+    .blog-tag {
+      display: inline-block;
+      background: rgba(14, 165, 233, 0.1);
+      color: var(--accent-dark);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      margin-bottom: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .blog-content h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--primary);
+      line-height: 1.4;
+    }
+
+    .blog-content p {
+      color: var(--text-muted);
+      font-size: 0.925rem;
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    .blog-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 0;
+      background: var(--primary);
+      color: white;
+      border-radius: 24px;
+      overflow: hidden;
+      border: none;
+    }
+
+    .featured:hover {
+      transform: translateY(-8px);
+    }
+
+    .featured .img-wrapper {
+      height: 100%;
+    }
+
+    .featured img {
+      height: 100%;
+      min-height: 450px;
+      object-fit: cover;
+    }
+
+    .featured .blog-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 50px;
+      background: var(--primary);
+    }
+
+    .featured .blog-tag {
+      background: var(--accent);
+      color: white;
+    }
+
+    .featured h3 {
+      font-size: 2rem;
+      color: white;
+      margin-bottom: 16px;
+    }
+
+    .featured p {
+      color: rgba(255,255,255,0.8);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .featured .blog-meta {
+      border-top-color: rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.7);
+    }
+
+    .blog-card.wide {
+      grid-column: span 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .blog-card.wide img {
+      height: 100%;
+      min-height: 280px;
+    }
+
+    .blog-card.wide .blog-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-section {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 60px;
+      margin-top: 60px;
+      border: 1px solid var(--border);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--primary));
+    }
+
+    .about-section h2 {
+      color: var(--primary);
+      margin-bottom: 16px;
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .about-section > p {
+      max-width: 700px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 80px;
+      margin-top: 40px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    footer {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 60px;
+    }
+
+    footer p {
+      opacity: 0.7;
+    }
+
+    footer p:first-child {
+      font-weight: 600;
+      opacity: 1;
+      font-size: 1rem;
+    }
+
+    /* Theme toggle and utilities */
+    #themeToggle {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 20px;
+      bottom: 24px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 12px 14px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(2,132,199,0.18);
+      cursor: pointer;
+      display: none;
+      z-index: 200;
+    }
+
+    [data-theme="dark"] {
+      --primary: #0b1220;
+      --primary-light: #0f1724;
+      --accent: #38bdf8;
+      --accent-dark: #0369a1;
+      --surface: #071126;
+      --surface-alt: #020617;
+      --text: #e6eef8;
+      --text-muted: #9fb0c7;
+      --border: rgba(255,255,255,0.06);
+    }
+
+    .search-input {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: inherit;
+    }
+
+    /* Mobile nav behavior */
+    @media (max-width: 768px) {
+      .mobile-menu-button { display: inline-flex; }
+      nav ul { display: none; position: absolute; left: 0; right: 0; top: 56px; background: rgba(3,7,18,0.98); flex-direction: column; gap: 12px; padding: 12px 20px; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; }
+      nav[data-open="true"] ul { display: flex; }
+      .nav-actions { gap: 8px; }
+      .search-input { display: inline-block; width: 120px; }
+    }
+
+    @media (max-width: 1024px) {
+      .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .blog-card.wide {
+        grid-column: span 2;
+      }
+
+      .featured {
+        grid-template-columns: 1fr;
+      }
+
+      .featured img {
+        min-height: 300px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 60px 20px;
+      }
+
+      header h1 {
+        font-size: 2.2rem;
+      }
+
+      header p {
+        font-size: 1rem;
+      }
+
+      nav ul {
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .blog-card.wide {
+        grid-column: span 1;
+        grid-template-columns: 1fr;
+      }
+
+      .blog-card.wide img {
+        min-height: 220px;
+      }
+
+      .section-title h2 {
+        font-size: 1.8rem;
+      }
+
+      .stats {
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .stat-item h3 {
+        font-size: 2.5rem;
+      }
+
+      .about-section {
+        padding: 40px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="badge">OJT Documentation 2025</span>
+    <h1>My OJT Journey at NEMSU</h1>
+    <p>Documenting hands-on experiences and learnings during my On-the-Job Training at North Eastern Mindanao State University</p>
+    <button id="themeToggle" aria-label="Toggle theme">🌙</button>
+  </header>
+
+  <nav id="mainNav" aria-label="Primary" data-open="false">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a class="brand" href="#">NEMSU OJT</a>
+        <button class="mobile-menu-button" id="mobileMenuBtn" aria-expanded="false" aria-controls="primaryMenu">☰</button>
+      </div>
+
+      <ul id="primaryMenu">
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#">Activities</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <input class="search-input" id="navSearch" placeholder="Search posts..." aria-label="Search posts">
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="section-title">
+      <h2>OJT Activities & Experiences</h2>
+      <p>A collection of memorable moments and valuable skills acquired during internship</p>
+    </section>
+
+    <div class="blog-grid">
+      <article class="blog-card featured">
+        <div class="img-wrapper">
+          <img src="public/images/1.jpg" alt="Network Cable Crimping Training">
+        </div>
+        <div class="blog-content">
+          <span class="blog-tag">Networking</span>
+          <h3>Learning Network Cable Crimping & Termination</h3>
+          <p>One of the most valuable hands-on skills I learned during OJT was network cable crimping. Together with fellow interns, we practiced creating RJ45 connectors and terminating Ethernet cables properly. This foundational skill is essential for any IT professional working with network infrastructure.</p>
+          <div class="blog-meta">
+            <span>Week 1-2</span>
+            <span>5 min read</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <div class="img-wrapper">
+          <img src="public/images/6.jpg" alt="PC Hardware Assembly">
+        </div>
+        <div class="blog-content">
+          <span class="blog-tag">Hardware</span>
+          <h3>PC Assembly & Hardware Troubleshooting</h3>
+          <p>Gained practical experience in assembling computer units, installing components like RAM, GPU, and storage devices.</p>
+          <div class="blog-meta">
+            <span>Week 3</span>
+            <span>4 min read</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <div class="img-wrapper">
+          <img src="public/images/2.jpg" alt="Equipment Transportation">
+        </div>
+        <div class="blog-content">
+          <span class="blog-tag">Logistics</span>
+          <h3>Equipment Setup & Transportation</h3>
+          <p>Part of our duties included safely transporting IT equipment across campus buildings with proper handling.</p>
+          <div class="blog-meta">
+            <span>Week 4</span>
+            <span>3 min read</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <div class="img-wrapper">
+          <img src="public/images/3.jpg" alt="Event Computer Setup">
+        </div>
+        <div class="blog-content">
+          <span class="blog-tag">Events</span>
+          <h3>Event Technical Support</h3>
+          <p>Assisted in setting up computer stations for university events and competitions with the team.</p>
+          <div class="blog-meta">
+            <span>Week 5</span>
+            <span>4 min read</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-card wide">
+        <div class="img-wrapper">
+          <img src="public/images/8.jpg" alt="Computer Lab Network Testing">
+        </div>
+        <div class="blog-content">
+          <span class="blog-tag">Network Testing</span>
+          <h3>Computer Laboratory Network Speed Testing</h3>
+          <p>Conducted comprehensive network speed tests across all computer lab workstations to ensure optimal connectivity. This involved running diagnostics on each machine and documenting the results to identify any connectivity issues that needed attention.</p>
+          <div class="blog-meta">
+            <span>Week 6</span>
+            <span>5 min read</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <div class="img-wrapper">
+          <img src="public/images/4.jpg" alt="Network Switch Configuration">
+        </div>
+        <div class="blog-content">
+          <span class="blog-tag">Networking</span>
+          <h3>Network Switch Installation</h3>
+          <p>Participated in installing and configuring network switches and learning proper cable management.</p>
+          <div class="blog-meta">
+            <span>Week 7</span>
+            <span>5 min read</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <div class="img-wrapper">
+          <img src="public/images/5.jpg" alt="Computer Laboratory Operations">
+        </div>
+        <div class="blog-content">
+          <span class="blog-tag">Lab Support</span>
+          <h3>Computer Laboratory Operations</h3>
+          <p>Managed computer lab sessions and provided technical assistance to students and faculty.</p>
+          <div class="blog-meta">
+            <span>Week 8</span>
+            <span>3 min read</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <div class="img-wrapper">
+          <img src="public/images/7.jpg" alt="Cable Management">
+        </div>
+        <div class="blog-content">
+          <span class="blog-tag">Maintenance</span>
+          <h3>Infrastructure Maintenance</h3>
+          <p>Performed routine maintenance including cable management and checking network connections.</p>
+          <div class="blog-meta">
+            <span>Week 9</span>
+            <span>3 min read</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-card wide">
+        <div class="img-wrapper">
+          <img src="public/images/9.jpg" alt="Event Workstation Setup">
+        </div>
+        <div class="blog-content">
+          <span class="blog-tag">Event Support</span>
+          <h3>Large-Scale Event Workstation Deployment</h3>
+          <p>Set up multiple computer workstations with printers in the university gymnasium for a major campus event. Coordinated with the team to ensure all systems were properly connected, tested, and ready for use during registration and data processing activities.</p>
+          <div class="blog-meta">
+            <span>Week 10</span>
+            <span>4 min read</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <div class="img-wrapper">
+          <img src="public/images/10.jpg" alt="Cable Installation Under Desks">
+        </div>
+        <div class="blog-content">
+          <span class="blog-tag">Installation</span>
+          <h3>Computer Lab Cable Installation</h3>
+          <p>Worked with the team to install and organize cables under computer desks in the lab facilities.</p>
+          <div class="blog-meta">
+            <span>Week 11</span>
+            <span>3 min read</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="blog-card">
+        <div class="img-wrapper">
+          <img src="public/images/11.jpg" alt="Outdoor Equipment Transport">
+        </div>
+        <div class="blog-content">
+          <span class="blog-tag">Teamwork</span>
+          <h3>Heavy Equipment Transportation</h3>
+          <p>Collaborated with fellow interns to safely transport large display panels across campus grounds.</p>
+          <div class="blog-meta">
+            <span>Week 12</span>
+            <span>3 min read</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section class="about-section" id="about">
+      <h2>About This OJT Program</h2>
+      <p>The On-the-Job Training program at NEMSU provides students with real-world experience in IT infrastructure, technical support, and network management. Through hands-on activities, interns develop practical skills essential for their future careers in the IT industry.</p>
+      <div class="stats">
+        <div class="stat-item">
+          <h3>162</h3>
+          <p>Hours Rendered</p>
+        </div>
+        <div class="stat-item">
+          <h3>11</h3>
+          <p>Core Skills Learned</p>
+        </div>
+        <div class="stat-item">
+          <h3>100%</h3>
+          <p>Hands-on Experience</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>NEMSU OJT Blog 2025</p>
+    <p style="margin-top: 10px; font-size: 0.85rem;">North Eastern Mindanao State University | College of Information Technology Education</p>
+  </footer>
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+  <script src="scripts.js"></script>
+</body>
+</html>
